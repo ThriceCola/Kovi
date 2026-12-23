@@ -16,7 +16,6 @@ dialoguer.workspace = true
 http.workspace = true
 kovi.workspace = true
 log.workspace = true
-parking_lot.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
