@@ -5,6 +5,7 @@ use crate::plugin::{PLUGIN_BUILDER, PLUGIN_NAME};
 use crate::types::{ApiAndOptOneshot, ArcTypeDeFn, NoArgsFn, PinFut};
 use croner::Cron;
 use croner::errors::CronError;
+use croner::parser::{CronParser, Seconds};
 use log::error;
 use parking_lot::RwLock;
 use std::any::Any;
@@ -150,7 +151,8 @@ impl PluginBuilder {
         Fut::Output: Send,
     {
         assert_right_place!(PLUGIN_BUILDER.try_with(|p| {
-            let cron = match Cron::new(cron).with_seconds_optional().parse() {
+            let parser = CronParser::builder().seconds(Seconds::Optional).build();
+            let cron = match parser.parse(cron) {
                 Ok(v) => v,
                 Err(e) => return Err(e),
             };

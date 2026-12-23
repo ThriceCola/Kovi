@@ -1,38 +1,35 @@
 [workspace]
 resolver = "3"
-members = [
-    "kovi",
-    "kovi-onebot",
-    "kovi-macros",
-    "kovi-milky",
-    "plugins/*",
-]
+members = ["kovi", "kovi-onebot", "kovi-macros", "kovi-milky", "plugins/*"]
 
 [workspace.dependencies]
 anyhow = "1"
 kovi = "0.13.0"
 ahash = "0.8"
 chrono = { version = "0.4", features = ["serde"] }
-croner = "2"
-dialoguer = { version = "0.11", features = ["fuzzy-select"] }
+croner = "5"
+dialoguer = { version = "0.12", features = ["fuzzy-select"] }
 futures-util = "0.3"
 http = "1"
 kovi-macros = { version = "0.5" }
 log = "0.4"
-parking_lot = "0.12"
-rand = "0.9"
+parking_lot = "0.13"
+rand = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["full", "windows-sys"] }
-tokio-tungstenite = "0.26"
-env_logger = { version = "0.11", default-features = false, features = ["auto-color", "color"] }
+tokio-tungstenite = "0.30"
+env_logger = { version = "0.11", default-features = false, features = [
+    "auto-color",
+    "color",
+] }
 futures = "0.3"
 ouroboros = "0.18"
-syn = { version = "2.0", features = ["full"] }
+syn = { version = "3.0", features = ["full"] }
 quote = "1.0"
-toml = "0.9"
-toml_edit = "0.23"
+toml = "1"
+toml_edit = "0.25"
 kovi-onebot = { path = "kovi-onebot" }
 kovi-milky = { path = "kovi-milky" }
 reqwest = { version = "0.13", features = ["json"] }
