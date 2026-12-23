@@ -1,6 +1,6 @@
 [package]
 name = "kovi-milky"
-version = "0.13.5"
+version = "0.14.0"
 description = "Milky WebSocket protocol driver for Kovi bot framework"
 authors = ["ThriceCola <thricecola@hotmail.com>"]
 edition = "2024"
@@ -29,9 +29,18 @@ async-trait.workspace = true
 reqwest.workspace = true
 
 [features]
-native-tls-vendored = ["tokio-tungstenite/native-tls-vendored", "reqwest/native-tls-vendored"]
-rustls-tls-native-roots = ["tokio-tungstenite/rustls-tls-native-roots", "reqwest/rustls"]
-rustls-tls-webpki-roots = ["tokio-tungstenite/rustls-tls-webpki-roots", "reqwest/rustls"]
+native-tls-vendored = [
+    "tokio-tungstenite/native-tls-vendored",
+    "reqwest/native-tls-vendored",
+]
+rustls-tls-native-roots = [
+    "tokio-tungstenite/rustls-tls-native-roots",
+    "reqwest/rustls",
+]
+rustls-tls-webpki-roots = [
+    "tokio-tungstenite/rustls-tls-webpki-roots",
+    "reqwest/rustls",
+]
 
 [dev-dependencies]
 futures-util.workspace = true

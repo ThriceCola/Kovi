@@ -1,6 +1,6 @@
 [package]
 name = "kovi-macros"
-version = "0.5.3"
+version = "0.5.4"
 edition = "2024"
 description = "An auxiliary library for the kovi crate"
 license = "MPL-2.0"
